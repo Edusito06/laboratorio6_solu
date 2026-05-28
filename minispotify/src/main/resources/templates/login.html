@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Iniciar Sesión')}"></head>
+<body class="auth-body">
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="auth-logo">
+                <i class="fa-brands fa-spotify"></i>
+            </div>
+            <h1>MiniSpotify</h1>
+            <p>Inicia sesión para continuar</p>
+        </div>
+
+        <!-- Error message -->
+        <div class="alert alert-error" th:if="${errorMsg}">
+            <i class="fas fa-exclamation-circle"></i>
+            <span th:text="${errorMsg}"></span>
+        </div>
+
+        <!-- Logout message -->
+        <div class="alert alert-success" th:if="${logoutMsg}">
+            <i class="fas fa-check-circle"></i>
+            <span th:text="${logoutMsg}"></span>
+        </div>
+
+        <!-- Registered message -->
+        <div class="alert alert-success" th:if="${param.registrado}">
+            <i class="fas fa-check-circle"></i>
+            Usuario registrado exitosamente. Ya puedes iniciar sesión.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="auth-form">
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user"></i> Usuario</label>
+                <input type="text" id="username" name="username" placeholder="Ingresa tu usuario"
+                       required autocomplete="username"/>
+            </div>
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña"
+                           required autocomplete="current-password"/>
+                    <button type="button" class="toggle-password" onclick="togglePassword()">
+                        <i class="fas fa-eye" id="eye-icon"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const pwd = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    if (pwd.type === 'password') {
+        pwd.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        pwd.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Mi Playlist')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="main-content">
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-headphones"></i> Mi Playlist</h1>
+            <p>Gestiona tus canciones favoritas</p>
+        </div>
+    </div>
+
+    <div class="alert alert-success" th:if="${success}">
+        <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+    </div>
+    <div class="alert alert-error" th:if="${error}">
+        <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+    </div>
+
+    <div class="playlist-grid">
+        <!-- Panel izquierdo: Canciones disponibles -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fas fa-music"></i> Canciones Disponibles</h2>
+            <div th:if="${canciones.isEmpty()}" class="empty-state small">
+                <i class="fas fa-music"></i>
+                <p>No hay canciones disponibles aún.</p>
+            </div>
+            <div th:unless="${canciones.isEmpty()}" class="songs-list">
+                <div th:each="cancion : ${canciones}" class="song-card"
+                     th:classappend="${cancionesEnPlaylist.contains(cancion.nombre)} ? 'song-added' : ''">
+                    <div class="song-info">
+                        <div class="song-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div>
+                            <div class="song-name" th:text="${cancion.nombre}"></div>
+                            <div class="song-meta" th:text="${cancion.artista} + ' · ' + ${cancion.genero} + ' · ' + ${cancion.duracion}"></div>
+                        </div>
+                    </div>
+                    <div class="song-actions">
+                        <span th:if="${cancionesEnPlaylist.contains(cancion.nombre)}" class="badge-added">
+                            <i class="fas fa-check"></i> Agregado
+                        </span>
+                        <form th:unless="${cancionesEnPlaylist.contains(cancion.nombre)}"
+                              th:action="@{/playlist/agregar/{id}(id=${cancion.id})}" method="post">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn btn-sm btn-primary">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel derecho: Mi Playlist actual -->
+        <div class="panel">
+            <h2 class="panel-title"><i class="fas fa-list"></i> Mi Playlist Actual</h2>
+            <div th:if="${playlist.isEmpty()}" class="empty-state small">
+                <i class="fas fa-headphones"></i>
+                <p>Tu playlist está vacía. ¡Agrega algunas canciones!</p>
+            </div>
+            <div th:unless="${playlist.isEmpty()}" class="songs-list">
+                <div th:each="item : ${playlist}" class="song-card playlist-item">
+                    <div class="song-info">
+                        <div class="song-icon green">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <div>
+                            <div class="song-name" th:text="${item.nombreCancion}"></div>
+                            <div class="song-meta" th:text="${item.artista}"></div>
+                            <div class="song-date" th:text="'Agregado: ' + ${#temporals.format(item.fechaAgregado, 'dd/MM/yyyy HH:mm')}"></div>
+                        </div>
+                    </div>
+                    <div class="song-actions">
+                        <form th:action="@{/playlist/eliminar}" method="post">
+                            <input type="hidden" name="nombre" th:value="${item.nombreCancion}"/>
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

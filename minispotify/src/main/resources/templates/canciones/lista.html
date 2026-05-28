@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Canciones')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="main-content">
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-music"></i> Gestión de Canciones</h1>
+            <p>Administra el catálogo musical de MiniSpotify</p>
+        </div>
+        <a th:href="@{/canciones/nueva}" class="btn btn-primary" id="btn-nueva-cancion">
+            <i class="fas fa-plus"></i> Nueva Canción
+        </a>
+    </div>
+
+    <div class="alert alert-success" th:if="${success}">
+        <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+    </div>
+
+    <div th:if="${canciones.isEmpty()}" class="empty-state">
+        <i class="fas fa-music"></i>
+        <h3>No hay canciones registradas</h3>
+        <p>Agrega la primera canción al catálogo.</p>
+        <a th:href="@{/canciones/nueva}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Agregar Canción
+        </a>
+    </div>
+
+    <div th:unless="${canciones.isEmpty()}" class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th><i class="fas fa-music"></i> Nombre</th>
+                    <th><i class="fas fa-microphone"></i> Artista</th>
+                    <th><i class="fas fa-tag"></i> Género</th>
+                    <th><i class="fas fa-clock"></i> Duración</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cancion, stat : ${canciones}">
+                    <td th:text="${stat.index + 1}"></td>
+                    <td th:text="${cancion.nombre}" class="font-medium"></td>
+                    <td th:text="${cancion.artista}"></td>
+                    <td><span class="genre-badge" th:text="${cancion.genero}"></span></td>
+                    <td th:text="${cancion.duracion}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

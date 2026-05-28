@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Detalle de Canción')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="main-content">
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-info-circle"></i> Detalle de Canción</h1>
+            <p>Información completa del registro en el historial</p>
+        </div>
+        <a th:href="@{/historial}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Volver al Historial
+        </a>
+    </div>
+
+    <div class="detail-card">
+        <div class="detail-hero">
+            <div class="detail-icon">
+                <i class="fas fa-compact-disc fa-spin-slow"></i>
+            </div>
+            <div class="detail-title">
+                <h2 th:text="${item.nombreCancion}">Nombre de la Canción</h2>
+                <p th:text="${item.artista}">Artista</p>
+            </div>
+            <span class="status-badge detail-status"
+                  th:classappend="${item.estado == 'Agregado'} ? 'status-agregado' : 'status-eliminado'"
+                  th:text="${item.estado}">
+            </span>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-music"></i> Nombre</div>
+                <div class="detail-value" th:text="${item.nombreCancion}"></div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-microphone"></i> Artista</div>
+                <div class="detail-value" th:text="${item.artista}"></div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-tag"></i> Género</div>
+                <div class="detail-value">
+                    <span class="genre-badge" th:text="${item.genero}"></span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-clock"></i> Duración</div>
+                <div class="detail-value" th:text="${item.duracion}"></div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-calendar"></i> Fecha de Agregado</div>
+                <div class="detail-value" th:text="${#temporals.format(item.fechaAgregado, 'dd/MM/yyyy HH:mm:ss')}"></div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-circle"></i> Estado</div>
+                <div class="detail-value">
+                    <span class="status-badge"
+                          th:classappend="${item.estado == 'Agregado'} ? 'status-agregado' : 'status-eliminado'"
+                          th:text="${item.estado}">
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

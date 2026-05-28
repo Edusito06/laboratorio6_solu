@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar :: head('Dashboard')}"></head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="main-content">
+    <div class="dashboard-hero">
+        <div class="hero-content">
+            <h1>
+                <span th:if="${isAdmin}">¡Bienvenido, Administrador!</span>
+                <span th:unless="${isAdmin}">¡Bienvenido de nuevo!</span>
+            </h1>
+            <p class="hero-subtitle">
+                Sesión iniciada como <strong th:text="${username}">Usuario</strong>
+                — Rol: <span class="role-tag" th:text="${rol}">USER</span>
+            </p>
+        </div>
+        <div class="hero-visual">
+            <div class="music-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN dashboard -->
+    <div th:if="${isAdmin}" class="dashboard-cards">
+        <div class="dashboard-card" id="card-canciones">
+            <div class="card-icon admin-icon">
+                <i class="fas fa-music"></i>
+            </div>
+            <h2>Gestión de Canciones</h2>
+            <p>Registra y visualiza todas las canciones disponibles en la plataforma.</p>
+            <a th:href="@{/canciones}" class="btn btn-primary">
+                <i class="fas fa-arrow-right"></i> Ir a Canciones
+            </a>
+        </div>
+        <div class="dashboard-card stat-card" id="card-info-admin">
+            <div class="card-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h2>Panel de Administración</h2>
+            <p>Tienes acceso completo para gestionar el catálogo musical de MiniSpotify.</p>
+            <div class="stat-badge"><i class="fas fa-check-circle"></i> Acceso ADMIN activo</div>
+        </div>
+    </div>
+
+    <!-- USER dashboard -->
+    <div th:unless="${isAdmin}" class="dashboard-cards">
+        <div class="dashboard-card" id="card-playlist">
+            <div class="card-icon user-icon">
+                <i class="fas fa-headphones"></i>
+            </div>
+            <h2>Mi Playlist</h2>
+            <p>Explora las canciones disponibles y construye tu playlist personalizada.</p>
+            <a th:href="@{/playlist}" class="btn btn-primary">
+                <i class="fas fa-arrow-right"></i> Ver Playlist
+            </a>
+        </div>
+        <div class="dashboard-card" id="card-historial">
+            <div class="card-icon">
+                <i class="fas fa-clock-rotate-left"></i>
+            </div>
+            <h2>Historial</h2>
+            <p>Revisa el historial completo de canciones que has agregado y eliminado.</p>
+            <a th:href="@{/historial}" class="btn btn-secondary">
+                <i class="fas fa-arrow-right"></i> Ver Historial
+            </a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
